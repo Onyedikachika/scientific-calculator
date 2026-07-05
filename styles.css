@@ -1,0 +1,437 @@
+:root {
+  color-scheme: dark;
+  --bg: #081323;
+  --panel: #10253e;
+  --panel-2: #17324e;
+  --text: #eef6ff;
+  --muted: #8bb8e9;
+  --accent: #3dd5ff;
+  --accent-2: #76ffb4;
+  --danger: #ff7070;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #163556 0%, var(--bg) 60%);
+  color: var(--text);
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+.app-shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  background: rgba(16, 37, 62, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.24em;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+h1, h2 {
+  margin: 0;
+}
+
+.hero-copy {
+  margin: 8px 0 0;
+  color: var(--muted);
+  max-width: 700px;
+}
+
+.hero-badge {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #04111f;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 1.1fr) minmax(360px, 1fr);
+  gap: 20px;
+}
+
+.panel {
+  background: rgba(16, 37, 62, 0.9);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+.mode-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.segmented {
+  display: inline-flex;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+  background: rgba(255,255,255,0.03);
+}
+
+.segmented button {
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.segmented button.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #04111f;
+  font-weight: 700;
+}
+
+.second-toggle {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: rgba(255,255,255,0.06);
+}
+
+.second-toggle.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #04111f;
+  font-weight: 700;
+}
+
+.memory-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
+}
+
+.memory-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.memory-label #memoryValue {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.memory-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.memory-buttons button {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+}
+
+.display-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.display-block label {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+#expression, #graphExpression, #programInput, input[type="number"] {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: #0d2237;
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 12px;
+  outline: none;
+}
+
+.result {
+  min-height: 48px;
+  border-radius: 16px;
+  background: rgba(255,255,255,0.04);
+  padding: 12px 14px;
+  font-size: 1.1rem;
+  color: var(--accent-2);
+  overflow: auto;
+}
+
+.result.result-error {
+  color: var(--danger);
+  font-size: 0.95rem;
+}
+
+.base-view {
+  min-height: 1.2em;
+  padding: 0 2px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 11px 12px;
+  color: var(--text);
+  background: linear-gradient(135deg, rgba(61,213,255,0.2), rgba(118,255,180,0.16));
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.action-btn {
+  background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.08));
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.keypad button {
+  padding: 14px 10px;
+  font-size: 1rem;
+}
+
+.keypad .wide { grid-column: span 2; }
+.keypad .func { color: var(--accent); }
+
+.workspace-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.graph-card, .program-card {
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.range-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.range-row label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+#graphButton, #runProgram, #clearProgram, #resetEnv, #zoomIn, #zoomOut, #resetZoom {
+  width: fit-content;
+  padding: 10px 14px;
+}
+
+.graph-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#zoomIn, #zoomOut {
+  padding: 10px 16px;
+  font-weight: 700;
+}
+
+#graphSvg {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  cursor: grab;
+}
+
+#graphSvg:active { cursor: grabbing; }
+
+.graph-readout {
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  min-height: 1.2em;
+}
+
+#programInput {
+  min-height: 140px;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.program-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#programOutput {
+  margin: 0;
+  padding: 12px;
+  min-height: 70px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  color: var(--muted);
+  white-space: pre-wrap;
+  font-family: Consolas, monospace;
+}
+
+#programOutput.output-error {
+  color: var(--danger);
+}
+
+.help-block {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.help-block summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.help-text {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  font-family: Consolas, monospace;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+}
+
+.history-card {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.history-card #clearHistory {
+  padding: 6px 12px;
+  font-size: 0.78rem;
+}
+
+.history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.history-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.history-list li:hover {
+  background: rgba(255,255,255,0.07);
+}
+
+.history-list .history-expr {
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.history-list .history-result {
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+.history-list .history-empty {
+  cursor: default;
+  color: var(--muted);
+  text-align: center;
+}
+
+.history-list .history-empty:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .app-shell { padding: 14px; }
+  .hero { flex-direction: column; align-items: flex-start; }
+  .keypad { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .button-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mode-row { flex-direction: column; align-items: stretch; }
+  .memory-row { flex-direction: column; align-items: stretch; }
+}

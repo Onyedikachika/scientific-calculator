@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programmable Graphing Scientific Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Engineering • Physics • CS • Statistics • Chemistry</p>
+        <h1>Programmable Graphing Scientific Calculator</h1>
+        <p class="hero-copy">Evaluate expressions, graph functions, and write scripts with variables, loops and functions - all sharing one live environment.</p>
+      </div>
+      <div class="hero-badge">Web-based • No install required</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel calculator-panel">
+        <div class="mode-row">
+          <div class="segmented" id="angleModeGroup" role="group" aria-label="Angle mode">
+            <button type="button" data-angle="DEG">DEG</button>
+            <button type="button" data-angle="RAD">RAD</button>
+            <button type="button" data-angle="GRAD">GRAD</button>
+          </div>
+          <button type="button" id="secondToggle" class="second-toggle" aria-pressed="false">2nd</button>
+        </div>
+
+        <div class="memory-row">
+          <span class="memory-label">M = <span id="memoryValue">0</span></span>
+          <div class="memory-buttons">
+            <button type="button" data-mem="MC">MC</button>
+            <button type="button" data-mem="MR">MR</button>
+            <button type="button" data-mem="M+">M+</button>
+            <button type="button" data-mem="M-">M-</button>
+            <button type="button" data-mem="MS">MS</button>
+          </div>
+        </div>
+
+        <div class="display-block">
+          <label for="expression">Expression</label>
+          <input id="expression" type="text" spellcheck="false" placeholder="Type an expression, e.g. 2*sin(pi/4)^2" autocomplete="off" />
+          <div id="result" class="result">0</div>
+          <div id="baseView" class="base-view"></div>
+        </div>
+
+        <div class="button-row compact">
+          <button class="action-btn" data-action="clear">C</button>
+          <button class="action-btn" data-action="backspace">⌫</button>
+          <button class="action-btn" data-action="ans">Ans</button>
+          <button class="action-btn" data-action="evaluate">=</button>
+        </div>
+
+        <div id="keypad" class="keypad"></div>
+
+        <div class="history-card">
+          <div class="section-heading">
+            <h2>History</h2>
+            <button type="button" id="clearHistory">Clear</button>
+          </div>
+          <ul id="historyList" class="history-list"><li class="history-empty">No calculations yet.</li></ul>
+        </div>
+      </section>
+
+      <section class="panel workspace-panel">
+        <div class="graph-card">
+          <div class="section-heading">
+            <h2>Function Plotter</h2>
+            <div class="controls">
+              <input id="graphExpression" type="text" value="sin(x)" spellcheck="false" autocomplete="off" placeholder="e.g. sin(x), cos(x)" />
+              <div class="range-row">
+                <label>x min<input id="xMin" type="number" value="-10" /></label>
+                <label>x max<input id="xMax" type="number" value="10" /></label>
+              </div>
+              <div class="graph-actions">
+                <button id="graphButton">Plot</button>
+                <button id="zoomIn" title="Zoom in">+</button>
+                <button id="zoomOut" title="Zoom out">-</button>
+                <button id="resetZoom">Reset</button>
+              </div>
+            </div>
+          </div>
+          <svg id="graphSvg" viewBox="0 0 560 360" aria-label="Graphing area"></svg>
+          <div id="graphReadout" class="graph-readout">Hover the graph to read coordinates. Scroll to zoom, drag to pan.</div>
+        </div>
+
+        <div class="program-card">
+          <div class="section-heading">
+            <h2>Mini Script Runner</h2>
+            <div class="program-actions">
+              <button id="runProgram">Run Script</button>
+              <button id="clearProgram">Clear</button>
+              <button id="resetEnv" title="Forget variables and functions defined by scripts">Reset Variables</button>
+            </div>
+          </div>
+          <textarea id="programInput" spellcheck="false"># Variables, if/while/for loops and functions
+let a = 2.5
+b = a^2 + 3
+print("b =", b)
+
+func square(x) {
+  return x^2
+}
+print("square(6) =", square(6))
+
+for i in 1..5 {
+  print(i, "-> ", square(i))
+}
+
+plot(sin(x) + 0.5)
+</textarea>
+          <pre id="programOutput">Output will appear here.</pre>
+          <details class="help-block">
+            <summary>Script language reference</summary>
+            <pre class="help-text">let name = expr        variable
+name = expr            reassign
+if expr { } else { }   branch
+while expr { }         loop
+for i in a..b { }      range loop (optional: step n)
+func f(a, b) { return a+b }
+print(expr, expr, ...) write output
+plot(expr[, xMin, xMax])
+break / continue / return
+# comment to end of line
+Functions/vars defined here are also usable
+in the calculator and grapher above.
+
+Calculus (expr is written in terms of x):
+derivative(expr, at[, h])       f'(at)
+derivative2(expr, at[, h])      f''(at)
+integral(expr, a, b[, n])       definite integral, a to b
+e.g. derivative(x^2, 3) = 6, integral(x^2, 0, 1) = 0.333...
+Tip: plot(derivative(sin(x), x)) graphs the derivative itself.
+
+Series (expr is written in terms of the named variable):
+sigma(expr, i, a, b[, step])    summation, like sigma-notation
+prod(expr, i, a, b[, step])     product over the same range
+e.g. sigma(i^2, i, 1, 5) = 55, prod(i, i, 1, 5) = 120
+
+Statistics (all take any number of values):
+mean(...) / median(...) / mode(...) / range(...)
+variance(...) / stdev(...)          sample (n-1)
+variancep(...) / stdevp(...)        population (n)
+sumsq(...)                          sum of squares
+e.g. mean(2,4,4,4,5,5,7,9) = 5, stdevp(2,4,4,4,5,5,7,9) = 2
+
+Number bases and bitwise ops (32-bit, two's complement):
+0x1F  0b1010  0o17            hex/binary/octal literals
+&  |  ^^  ~  <<  >>  >>>       AND OR XOR NOT SHL SHR (unsigned SHR)
+bin(x) / oct(x) / hex(x) / dec(x)   convert to that base (as text)
+base(x, radix) / fromBase("FF", 16) any base 2-36, and back
+popcount(x)                    count of set bits
+idiv(a, b)                     integer (truncating) division
+e.g. hex(255) = 0xFF, 6 & 3 = 2, ~0 = -1
+The result box also shows BIN/OCT/HEX for whole-number answers.</pre>
+          </details>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/engine.js"></script>
+  <script src="js/graph.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
